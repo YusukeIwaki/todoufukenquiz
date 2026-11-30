@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>県庁所在地クイズ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="県庁クイズ">
+<meta name="theme-color" content="#fff7d6">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ホーム -->
+<section id="home" class="screen">
+  <header class="home-head">
+    <h1><ruby>都道府県<rt>とどうふけん</rt></ruby>の <ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>クイズ</h1>
+    <p>ちずに ばしょを しるして、なまえを ペンで かこう！</p>
+  </header>
+  <div id="regions" class="regions"></div>
+  <div class="home-actions">
+    <button id="btn-all" class="big-btn all"></button>
+    <button id="btn-weak" class="big-btn weak"></button>
+  </div>
+  <footer class="home-foot">
+    <label class="switch">
+      <input type="checkbox" id="pen-only">
+      <span class="switch-box"></span>
+      <span>ペンだけで かく（ゆびや てのひらに はんのうしない）</span>
+    </label>
+    <button id="btn-reset" class="text-btn">きろくを けす</button>
+  </footer>
+</section>
+
+<!-- クイズ -->
+<section id="quiz" class="screen" hidden>
+  <div class="map-col">
+    <div class="map-head">
+      <button id="btn-quit" class="text-btn">← やめる</button>
+      <span id="progress" class="progress"></span>
+      <span class="step"><b>①</b> <ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は どこ？ ちずに しるしを つけよう</span>
+    </div>
+    <div class="map-wrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <g id="map-land"></g>
+        <g id="map-marks"></g>
+      </svg>
+      <div id="pos-result" class="pos-result" hidden></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="q" id="q-pref">
+      <div class="q-head">
+        <span class="step"><b>②</b> きいろの ところは <ruby>何県<rt>なにけん</rt></ruby>？</span>
+        <button class="erase" data-pad="pref">けす</button>
+      </div>
+      <div class="pad-wrap"><canvas class="pad"></canvas></div>
+      <div class="answer" hidden>
+        <span class="answer-text"></span>
+        <span class="judge">
+          <button class="mark ok" data-v="1" aria-label="せいかい">○</button>
+          <button class="mark ng" data-v="0" aria-label="まちがい">×</button>
+        </span>
+      </div>
+    </div>
+    <div class="q" id="q-city">
+      <div class="q-head">
+        <span class="step"><b>③</b> <ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>の なまえは？</span>
+        <button class="erase" data-pad="city">けす</button>
+      </div>
+      <div class="pad-wrap"><canvas class="pad"></canvas></div>
+      <div class="answer" hidden>
+        <span class="answer-text"></span>
+        <span class="judge">
+          <button class="mark ok" data-v="1" aria-label="せいかい">○</button>
+          <button class="mark ng" data-v="0" aria-label="まちがい">×</button>
+        </span>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <span id="hint" class="hint"></span>
+      <button id="btn-check" class="big-btn go">こたえあわせ</button>
+      <button id="btn-next" class="big-btn go" hidden>つぎへ →</button>
+    </div>
+  </div>
+</section>
+
+<!-- けっか -->
+<section id="result" class="screen" hidden>
+  <h2>けっか</h2>
+  <p id="score" class="score"></p>
+  <p id="score-msg" class="score-msg"></p>
+  <div id="result-list" class="result-list"></div>
+  <div class="home-actions">
+    <button id="btn-retry" class="big-btn weak">まちがえた もんだいを もういちど</button>
+    <button id="btn-home" class="big-btn all">さいしょに もどる</button>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<div class="rotate"><div>📱↻<br>iPadを よこむきに してね</div></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
