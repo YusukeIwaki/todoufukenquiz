@@ -23,6 +23,15 @@ python3 -m http.server 8000   # http://localhost:8000/
   リポジトリの Settings → Pages → Source を「GitHub Actions」にしておいてください。
 - `sw.js` の `VERSION` はデプロイ時にコミットIDへ自動で書きかえられます。ほかの方法で配信する場合は、更新のたびに手で上げてください。
 
+## Webクリップの配布
+
+構成プロファイルを <https://yusukeiwaki.github.io/todoufukenquiz/todoufukenquiz.mobileconfig> からダウンロードできます。
+
+- iPad の Safari で開く →「許可」→ 設定アプリの「ダウンロード済みのプロファイル」からインストールすると、ホーム画面に全画面表示のアイコンが追加されます。
+- MDM で配る場合は、このファイルをそのまま取り込めます。
+- 署名していないので、手動インストール時は「未署名」と表示されます。
+- 公開URLやアイコンを変えたら `python3 tools/build-profile.py` で作りなおしてください。
+
 ## 構成
 
 | ファイル | 内容 |
