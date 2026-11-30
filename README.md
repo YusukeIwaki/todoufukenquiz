@@ -25,7 +25,7 @@ python3 -m http.server 8000   # http://localhost:8000/
 
 ## Webクリップの配布
 
-構成プロファイルを <https://yusukeiwaki.github.io/todoufukenquiz/todoufukenquiz.mobileconfig> からダウンロードできます。
+インストール用ページ <https://yusukeiwaki.github.io/todoufukenquiz/install.html> から構成プロファイル（`todoufukenquiz.mobileconfig`）をダウンロードできます。
 
 - iPad の Safari で開く →「許可」→ 設定アプリの「ダウンロード済みのプロファイル」からインストールすると、ホーム画面に全画面表示のアイコンが追加されます。
 - MDM で配る場合は、このファイルをそのまま取り込めます。

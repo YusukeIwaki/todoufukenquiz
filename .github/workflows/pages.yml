@@ -26,7 +26,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js todoufukenquiz.mobileconfig css js icons _site/
+          cp -r index.html install.html manifest.webmanifest sw.js todoufukenquiz.mobileconfig css js icons _site/
           # デプロイごとにキャッシュ名を変えて、古いオフラインキャッシュを確実に入れかえる
           sed -i "s/^const VERSION = .*/const VERSION = '${GITHUB_SHA::7}';/" _site/sw.js
           grep "^const VERSION = '${GITHUB_SHA::7}';" _site/sw.js

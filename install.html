@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>県庁所在地クイズのインストール</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; padding: 32px 20px; background: #fff7d6; color: #33302a; line-height: 1.8;
+         font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  img { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 12px; }
+  h1 { text-align: center; font-size: 26px; margin: 0 0 20px; }
+  .btn { display: block; text-align: center; background: #2f7fd6; color: #fff; text-decoration: none;
+         font-size: 20px; font-weight: 700; padding: 16px; border-radius: 16px; margin: 20px 0 8px; }
+  .sub { text-align: center; font-size: 14px; }
+  ol { padding-left: 1.4em; }
+  p.note { font-size: 14px; color: #7a7466; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-180.png" alt="">
+  <h1>県庁所在地クイズを iPad に入れる</h1>
+  <a id="install" class="btn" href="todoufukenquiz.mobileconfig">プロファイルをダウンロード</a>
+  <p class="sub"><a href="todoufukenquiz.mobileconfig" download>うまくいかないときは、ファイルとして保存</a></p>
+  <ol>
+    <li>iPad の Safari でこのページを開き、上のボタンを押して「許可」を選びます。</li>
+    <li>「設定」アプリを開き、「ダウンロード済みのプロファイル」からインストールします。</li>
+    <li>ホーム画面に「県庁クイズ」のアイコンが追加されます。</li>
+  </ol>
+  <p class="note">プロファイルは署名していないため、インストール時に「未署名」と表示されます。
+    入るのはホーム画面のアイコン（Webクリップ）だけで、削除はホーム画面からいつでもできます。</p>
+  <p class="note">プロファイルを使わずに、<a href="./">アプリを開いて</a> Safari の共有メニューから「ホーム画面に追加」でも同じように使えます。</p>
+</main>
+<script>
+  // GitHub Pages は .mobileconfig を汎用のファイル形式として配信するため、
+  // Safari がプロファイルとして認識する形式に変えてから開く。
+  document.getElementById('install').addEventListener('click', async (ev) => {
+    ev.preventDefault();
+    const href = ev.currentTarget.href;
+    try {
+      const bytes = new Uint8Array(await (await fetch(href)).arrayBuffer());
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      location.href = 'data:application/x-apple-aspen-config;base64,' + btoa(bin);
+    } catch (e) {
+      location.href = href;
+    }
+  });
+</script>
+</body>
+</html>
